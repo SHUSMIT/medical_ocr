@@ -1,0 +1,740 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  color: #163f3c;
+  background:
+    radial-gradient(ellipse at 90% 20%, #d9f1e7, transparent 55%), #f8f8f1;
+  font:
+    16px/1.55 "Segoe UI",
+    sans-serif;
+  min-height: 100vh;
+}
+header,
+main {
+  width: min(1130px, 92%);
+  margin: auto;
+}
+header,
+.row,
+form,
+.language,
+strong,
+b,
+button,
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+.row {
+  justify-content: space-between;
+  padding: 20px 0;
+}
+header {
+  border-bottom: 1px solid #164b4224;
+}
+strong {
+  font: bold 29px Georgia;
+  letter-spacing: -1px;
+}
+strong svg {
+  width: 36px;
+  height: 36px;
+  color: #008375;
+}
+svg {
+  flex: none;
+  width: 20px;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  border: 1px solid #c5dcd5;
+  border-radius: 12px;
+  color: inherit;
+  background: white;
+  padding: 10px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background: #076c60;
+  padding: 13px 19px;
+  border: none;
+  justify-content: center;
+}
+button:hover {
+  filter: brightness(0.9);
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.hero,
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.hero {
+  padding: clamp(50px, 10vh, 125px) 0;
+  align-items: center;
+  gap: 9%;
+}
+small {
+  letter-spacing: 2px;
+  color: #086f62;
+  font-weight: 700;
+}
+h1 {
+  font: normal clamp(46px, 5.4vw, 76px)/1.04 Georgia;
+  letter-spacing: -0.045em;
+  margin: 20px 0;
+}
+em,
+a {
+  color: #087d6c;
+}
+p,
+footer {
+  color: #506864;
+  white-space: pre-wrap;
+}
+.hero > div p {
+  font-size: 19px;
+  max-width: 440px;
+}
+.steps {
+  display: grid;
+  gap: 13px;
+  margin-top: 30px;
+}
+i {
+  font: bold 15px/30px Georgia;
+  text-align: center;
+  width: 30px;
+  border-radius: 100%;
+  background: #d9eee5;
+}
+article {
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 12px 44px #254b4210;
+  border: 1px solid #dce8e3;
+  padding: 26px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.drop {
+  text-align: center;
+  border: 2px dashed #9ccbc0;
+  border-radius: 18px;
+  background: #f4fbf7;
+  padding: 50px 10px 40px;
+}
+.drop > svg {
+  color: #027768;
+  background: #dbf2e9;
+  padding: 18px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+}
+h2 {
+  font: bold 27px Georgia;
+  margin: 18px 0 10px;
+}
+.drop p,
+.note,
+footer {
+  font-size: 14px;
+}
+.drop p {
+  margin: 5px 0 25px;
+}
+.drop button {
+  margin: auto;
+  width: 80%;
+}
+.note {
+  margin: 20px 5px 0;
+}
+.warn {
+  padding: 15px;
+  background: #fff2d7;
+  color: #724612;
+  border-radius: 12px;
+}
+.light,
+.ask {
+  background: #dff1ea;
+  color: #075a50;
+}
+.light {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+footer {
+  text-align: center;
+  padding: 30px 0;
+}
+textarea,
+iframe,
+img {
+  width: 100%;
+  border-radius: 14px;
+}
+textarea {
+  height: 350px;
+}
+iframe {
+  height: 75vh;
+}
+img {
+  object-fit: contain;
+  max-height: 72vh;
+}
+.grid > * {
+  min-width: 0;
+}
+.row {
+  flex-wrap: wrap;
+}
+.row b {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+input[type="number"] {
+  width: 105px;
+}
+.messages {
+  max-height: 45vh;
+  overflow: auto;
+}
+.messages div {
+  padding: 16px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+}
+.chat {
+  position: sticky;
+  top: 12px;
+}
+.chat h2 {
+  margin-top: 0;
+}
+form input {
+  flex: 1;
+}
+form button {
+  padding: 12px;
+}
+.reply button {
+  margin-top: 12px;
+}
+[role="status"] {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #163f3c;
+  padding: 14px 25px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: 95%;
+}
+@media (max-width: 800px) {
+  .hero,
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hero {
+    padding: 32px 0;
+  }
+  .steps {
+    display: none;
+  }
+  article {
+    padding: 16px;
+  }
+  .drop {
+    padding: 24px 5px;
+  }
+  strong {
+    font-size: 22px;
+  }
+  .language select {
+    max-width: 110px;
+  }
+  .language svg {
+    display: none;
+  }
+  img,
+  iframe {
+    max-height: 45vh;
+  }
+  .chat {
+    position: static;
+  }
+  header {
+    padding: 14px 0;
+  }
+}
+
+body {
+  background: #f4f6fc;
+  color: #21274c;
+}
+header,
+main {
+  width: min(1240px, 93%);
+}
+header {
+  padding: 15px 0;
+}
+strong svg,
+a {
+  color: #5746ba;
+}
+p,
+footer {
+  color: #606980;
+}
+button {
+  background: #5142ba;
+}
+.light,
+.ask {
+  background: #eeecff;
+  color: #423590;
+}
+nav,
+.actions,
+.badge,
+.guideLang,
+nav span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+nav {
+  margin: 25px auto 30px;
+  max-width: 840px;
+}
+nav span {
+  font-weight: 600;
+  color: #666f85;
+  font-size: 14px;
+}
+nav span:not(:last-child) {
+  flex: 1;
+}
+nav span:not(:last-child):after {
+  content: "";
+  background: #d9ddec;
+  height: 1px;
+  flex: 1;
+  margin: 0 10px;
+}
+nav i {
+  background: #e5e8f3;
+  font: 600 14px/30px "Segoe UI";
+}
+nav [aria-current] {
+  color: #483bb3;
+}
+nav [aria-current] i {
+  background: #5142ba;
+  color: white;
+  box-shadow: 0 0 0 4px #e1ddfc;
+}
+.complete i {
+  background: #ceeee6;
+  color: #066658;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(285px, 32%) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.guide {
+  --shine: #92f6ec;
+  --speed: 65s;
+  position: sticky;
+  top: 18px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at 48% 37%,
+    #393e83,
+    #1c204c 57%,
+    #111534
+  );
+  border-radius: 30px;
+  color: white;
+  padding: 30px 14px;
+  text-align: center;
+  box-shadow: 0 18px 40px #171d4b24;
+}
+.badge,
+.guideLang {
+  font-size: 14px;
+  color: #e2e7ff;
+}
+.badge {
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.badge:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--shine);
+  box-shadow: 0 0 10px var(--shine);
+}
+.chakra {
+  width: 100%;
+  max-width: 350px;
+  max-height: 44vh;
+  margin: 10px 0;
+  overflow: visible;
+}
+.activity p {
+  color: #cbd2f1;
+  font-size: 15px;
+  max-width: 260px;
+  min-height: 48px;
+  margin: 10px auto 18px;
+}
+.activity h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.guide button,
+.guideLang {
+  border-radius: 28px;
+  padding: 10px 20px;
+  background: #ffffff14;
+  border: 1px solid #ffffff38;
+}
+.guide button {
+  background: #e6fffc;
+  color: #21355b;
+}
+.thinking {
+  --shine: #ffce79;
+  --speed: 6s;
+}
+.listening {
+  --shine: #ffadbf;
+  --speed: 16s;
+}
+.speaking {
+  --shine: #62ffda;
+  --speed: 12s;
+}
+.scanning {
+  --shine: #8cdcff;
+  --speed: 9s;
+}
+.issue {
+  --shine: #ffa382;
+}
+.lotus,
+.orbit,
+.inner {
+  animation: spin var(--speed) linear infinite;
+}
+.inner {
+  animation-direction: reverse;
+  animation-duration: calc(var(--speed) * 0.7);
+}
+.core {
+  transform: scale(var(--pulse, 1));
+  filter: drop-shadow(0 0 7px var(--shine));
+}
+.thinking .wave rect,
+.scanning .wave rect {
+  animation: beat 0.9s ease-in-out infinite alternate;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes beat {
+  to {
+    transform: scaleY(0.2);
+  }
+}
+.home h1,
+h2 {
+  font:
+    650 25px/1.25 "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.home h1 {
+  font-size: 34px;
+  margin: 4px 0;
+}
+.home > p {
+  margin: 4px 0 22px;
+}
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.features button {
+  background: white;
+  border: 1px solid #dfe2f2;
+  color: #21274c;
+  padding: 20px 14px;
+  text-align: left;
+  justify-content: start;
+  font-size: 17px;
+  border-radius: 18px;
+}
+.features svg:first-child {
+  height: 46px;
+  width: 46px;
+  background: #eeeaff;
+  padding: 11px;
+  color: #5543bd;
+  border-radius: 14px;
+}
+.features button + button svg:first-child {
+  background: #dcf6f1;
+  color: #0c7c75;
+}
+.features svg:last-child {
+  margin-left: auto;
+}
+.features small {
+  color: #656d85;
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+article {
+  border-color: #e0e4f2;
+}
+.drop {
+  background: #f8f8ff;
+  border: 1.5px dashed #afa9df;
+  padding: 32px 8px;
+}
+.drop > svg {
+  background: #e9e7fd;
+  color: #5543bd;
+  height: 64px;
+  width: 64px;
+  padding: 14px;
+}
+.drop h2 {
+  margin: 10px 0 6px;
+  font-size: 22px;
+}
+.actions button {
+  width: auto;
+  margin: 0;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+.note {
+  font-size: 13px;
+}
+.work {
+  min-width: 0;
+}
+.grid {
+  gap: 18px;
+}
+.results {
+  grid-template-columns: 1fr;
+}
+.chat {
+  grid-row: 1;
+  position: static;
+  margin: 0;
+  scroll-margin: 130px;
+}
+.chat h2 {
+  font-size: 21px;
+}
+.chat p {
+  margin: 6px 0 15px;
+}
+.messages {
+  max-height: 36vh;
+}
+.row {
+  padding: 10px 0;
+}
+[role="status"] {
+  z-index: 5;
+}
+@media (max-width: 1050px) {
+  .features svg:last-child {
+    display: none;
+  }
+  .features button {
+    padding: 12px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .features small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .desk {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .guide {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    padding: 10px 14px;
+    border-radius: 20px;
+    text-align: left;
+    position: static;
+  }
+  .active .guide {
+    position: sticky;
+    top: 4px;
+  }
+  .chakra {
+    grid-column: 1;
+    grid-row: 1/4;
+    margin: 0;
+    width: 110px;
+  }
+  .activity h2 {
+    font-size: 21px;
+  }
+  .activity p {
+    min-height: 0;
+    max-width: none;
+    font-size: 13px;
+    margin: 3px 0;
+  }
+  .badge {
+    justify-content: start;
+    font-size: 10px;
+  }
+  .guideLang {
+    display: none;
+  }
+  .guide button {
+    padding: 5px 12px;
+    justify-self: start;
+    font-size: 13px;
+  }
+  nav {
+    margin: 16px 0;
+    gap: 4px;
+  }
+  nav span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  nav span:not(:last-child):after {
+    margin: 0 2px;
+  }
+  nav i {
+    width: 22px;
+    line-height: 22px;
+    font-size: 12px;
+  }
+  .home h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 550px) {
+  nav span {
+    flex-direction: column;
+    flex: 1;
+  }
+  nav span:not(:last-child):after {
+    display: none;
+  }
+  .features {
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .features button {
+    display: block;
+    font-size: 15px;
+  }
+  .features svg:first-child {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .actions button {
+    font-size: 13px;
+    padding: 10px;
+    gap: 4px;
+  }
+  .actions svg {
+    width: 16px;
+  }
+  .drop {
+    padding: 18px 3px;
+  }
+  .drop h2 {
+    font-size: 18px;
+  }
+  .home article {
+    padding: 12px;
+  }
+  .home > p {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .guide {
+    grid-template-columns: 96px 1fr;
+    padding: 10px;
+  }
+  .chakra {
+    width: 90px;
+  }
+  form {
+    gap: 6px;
+  }
+  form button {
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide * {
+    animation: none !important;
+  }
+}
